@@ -81,7 +81,7 @@ jobs:
           echo "Building Docker image..."
           docker build -t "$IMAGE" .
 
-          echo "Pushing Docker image to ECR..."
+          echo "Pushing image to Amazon ECR..."
           docker push "$IMAGE"
 
           echo "Docker image pushed successfully"
@@ -93,6 +93,7 @@ jobs:
   continuous-deployment:
     name: Continuous Deployment
     needs: build-and-push-ecr-image
+
     runs-on: [self-hosted, linux, x64, atlas-ec2]
     environment: production
 
@@ -130,6 +131,7 @@ jobs:
             --output text)
 
           REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+
           IMAGE="${REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}"
 
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"

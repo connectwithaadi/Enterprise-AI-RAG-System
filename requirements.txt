@@ -14,5 +14,5 @@ python-dotenv==1.0.1
 
 #  observability 
 glassflow-rius>=1.0,<2.0
+langchain-google-genai
 langchain-groq
-google-genai

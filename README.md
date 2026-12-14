@@ -1,5 +1,4 @@
-::: {align="center"}
-# Atlas Enterprise AI
+# Enterprise-AI-RAG-System
 
 ### Enterprise Knowledge Assistant with RAG, LangGraph, Google Gemini Embeddings, Groq, and AWS Deployment
 
